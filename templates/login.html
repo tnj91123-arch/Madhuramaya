@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Login|Madhuramaya</title>
+
+        <!-- Main CSS -->
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+        <!-- Google Font -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    </head>
+    
+    <body class="login-bg">
+        <div class="app-header">
+            <h1>MADHURAMAYA</h1>
+            <i><p class="tagline">Enjoy Sweet Moments, Maintain Healthy Limits</p></i>
+        <hr size="5" width="100%" color="black">
+        </div>
+
+        <div class="glass-box login-container">
+            <h2>LOGIN</h2>
+            <form method="POST">
+                <input type="email" name="email" placeholder="Enter Email" required>
+                <input type="password" name="password" placeholder="Enter Password" required>
+                <button type="submit" class="main-btn">Login</button>
+            </form>
+            <p class="register-text">
+                New user? <a href="{{ url_for('register') }}">Register Here</a>
+            </p>
+        </div>
+    </body>
+</html>

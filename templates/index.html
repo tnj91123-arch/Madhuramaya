@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Madhuramaya|Predictor</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    </head>
+
+    <body class="predict-bg">
+        <u><h1>MADHURAMAYA</h1></u>
+        <div class="predictGlass-box">
+        <form action="{{ url_for('predict')}}" method="post" class="predict-form">
+            <div class="form-grid">
+            <label>Pregnancies:</label>
+            <input type="text" name="pregnancies" placeholder="Eg. 0">
+            <label>Glucose (mg/dL):</label>
+            <input type="text" name="glucose" placeholder="Eg. 80">
+            <label>Blood Pressure (mmHg):</label>
+            <input type="text" name="bloodpressure" placeholder="Eg. 80">
+            <label>Skin Thickness (mm):</label>
+            <input type="text" name="skinthickness" placeholder="Eg. 20">
+            <label>Insulin Level (IU/mL):</label>
+            <input type="text" name="insulin" placeholder="Eg. 80">
+            <label>BMI (kg/m²):</label>
+            <input type="text" name="bmi" placeholder="Eg. 23.1">
+            <label>DPF:</label>
+            <input type="text" name="dpf" placeholder="Eg. 0.52">
+            <label>Age:</label>
+            <input type="text" name="age" placeholder="Eg. 34">
+            </div>
+
+            <button type="submit" class="main-btn">Predict</button>
+        </form>
+        <br>
+        <h3>{{ prediction_text }}</h3>
+        </div>
+        <footer>Created by Thanuja, Mythri</footer>
+    </body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Diabetes Report|Madhuramaya</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+
+    <body class="result-bg">
+        <div class="report-box">
+            <h1>🩺 Diabetes Prediction Report</h1><br>
+                <!-- Patient Parameters -->
+                <div class="receipt-divider"><h3>📋 Patient Parameters</h3></div><br>
+                <div class="param-grid">
+                
+                <div class="param-item">
+                    <span>Pregnancies : </span>
+                    <strong>{{ preg }}</strong>
+                </div>
+
+                <div class="param-item">
+                    <span>Glucose Level : </span>
+                    <strong>{{ glucose }}</strong>
+                </div>
+
+                <div class="param-item">
+                    <span>Blood Pressure : </span>
+                    <strong>{{ bp }}</strong>
+                </div>
+
+                <div class="param-item">
+                    <span>Skin Thickness : </span>
+                    <strong>{{ st }}</strong>
+                </div>
+
+                <div class="param-item">
+                    <span>Insulin Level : </span>
+                    <strong>{{ insulin }}</strong>
+                </div>
+
+                <div class="param-item">
+                    <span>BMI : </span>
+                    <strong>{{ bmi }}</strong>
+                </div>
+
+                <div class="param-item">
+                    <span>DPF : </span>
+                    <strong>{{ dpf }}</strong>
+                </div>
+
+                <div class="param-item">
+                    <span>Age : </span>
+                    <strong>{{ age }}</strong>
+                </div>
+
+        </div>
+        <br>
+        <div class="receipt-divider">
+            <!-- Risk Assessment -->
+            <h3>📊 Risk Assessment</h3>
+
+            <p class="result 
+            {% if prediction == 'Diabetic' %} danger {% else %} success {% endif %}">
+            <u><b>Prediction : {{ prediction }}</b></u>
+            </p>
+
+            <p><b>Risk Level :</b> {{ risk }}</p>
+        <br>
+        <div class="receipt-divider">
+            <!-- Interpretation -->
+            <h3>🧾 Medical Interpretation</h3>
+
+            {% if prediction == "Diabetic" %}
+                <p>
+                Your health parameters indicate elevated diabetes risk.
+                Kindly consult a healthcare professional and follow
+                recommended lifestyle modifications.
+                </p>
+            {% else %}
+                <p>
+                Your parameters appear within safer limits.
+                Maintain healthy food habits and regular exercise.
+                </p>
+            {% endif %}
+        <br>
+        <div class="receipt-divider">
+            <!-- Hospitals -->
+            <h3>🏥 Suggested Hospitals</h3>
+
+            Apollo Hospitals    |   Fortis Healthcare   |    KIMS Hospital  |    Yashoda Hospitals
+            <br>
+
+            <a href="/predictpage">
+                <button>Check Again</button>
+            </a>
+        </div>
+    </body>
+</html>

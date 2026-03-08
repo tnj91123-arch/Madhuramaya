@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Register|Madhuramaya</title>
+
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    </head>
+    
+    <body class="login-bg">
+        <div class="app-header">
+            <h1>MADHURAMAYA</h1>
+            <p class="tagline">Enjoy Sweet Moments, Maintain Healthy Limits</p>
+                    <hr size="5" width="100%" color="black">
+
+        </div>
+        <div class="glass-box login-container">
+            <h2>REGISTER</h2>
+            <form method="POST">
+                <input type="email" name="email" placeholder="Enter Email" required>
+                <input type="password" name="password" placeholder="Enter Password" required>
+                <button type="submit" class="main-btn">Register</button>
+            </form>
+            <p class="register-text">
+                Already registered?
+                <a href="{{ url_for('login') }}">Login Here</a>
+            </p>
+        </div>
+    </body>
+</html>
